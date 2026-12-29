@@ -285,7 +285,7 @@ class Surat extends Mandiri_Controller
         ];
 
         if ($id) {
-            PermohonanSurat::whereId($id)->update($data);
+            PermohonanSurat::where('id', $id)->where('id_pemohon', $this->is_login->id_pend)->update($data);
         } else {
             $data['created_at'] = $data['updated_at'];
 
